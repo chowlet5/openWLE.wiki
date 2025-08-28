@@ -1,13 +1,11 @@
 # YAML Configuration File
 The openWLE workflow uses a YAML configuration file to store the settings to be used during the analysis. The key-value nature of the YAML file helps organize all the necessary information and is easier to review and edit compared to other options.
 
-
-
 The following sections provide descriptions for each section within the configuration followed by an example file to illustrate the expected formatting.
 
 ## General Details
 
-The general details section contains information regarding the source of the aerodynamic data. This mostly includes metadata regarding the testing facility along with the type of test. 
+The general details section contains information regarding the source of the aerodynamic data. This mostly includes metadata regarding the testing facility along with the type of test.
 
 | Parameter name | Data type | Description |
 | -------- | ------- | ------- |
@@ -23,7 +21,41 @@ The general details section contains information regarding the source of the aer
 | raw_data_directory| str | The file path to the directory where the aerodynamic data is stored. |
 | raw_data_extension| str | The file extension for the files which contain the aerodynamic data. For openFOAM data, enter "''". |
 | test_type | str | The test type to be used for the aerodynamic analysis. Currently, only pressureStudy has been fully implemented. |
-| test_type | str (metadata) | Any notes that should be presented along with the test data to inform the subsequent users. |
+| test_type | str (metadata) | Any notes that should be presented along with the test data to inform the subsequent users. | 
+
+***
+
+## Naming Config
+
+The naming config section contains the details required to read and map the raw aerodynamic data in the `raw_data_directory`.  File names are typically encoded in a way that describes the content of the file. Depending on the encoding formatting, the file name may not contain meaningful information at first glance. The naming config process links the name of the raw aerodynamic data file with details related to the tests. Details include the building configuration, exposure conditions, and the wind angle of attack. Note that workflow expects the wind direction (`angle`) to be within the file name while the building configuration (`building_config`) and exposure (`exposure`) are optional.
+
+To illustrate this concept better, an example is present. In this example, two building configuration are assumed: **B01** for a tall building 1 and **B02** for tall building 2. Furthermore, three different exposures are considered: open terrain (**E01**) , suburban terrain (**E02**), and urban terrain (**E03**). Finally, 5 unique wind directions are considered, starting at 0&deg; incrementing by 10&deg; to 40&deg;. The wind direction is represented in the file name by an integer where 0&deg; is **000**, 10&deg; is **001**, until 40&deg; is **004**. The following table provides a summary:
+
+| Parameter Name  | File name   | Human-readable  |
+| --- | --- | --- |
+| `building_config` | B01 | tall building 1 |
+| `building_config` | B02 | tall building 2 |
+| `exposure` | E01 | Open Terrain|
+| `exposure` | E02 | Suburban Terrain|
+| `exposure` | E03 | Urban Terrain|
+| `angle` | A000 | 0&deg; |
+| `angle` | A001 | 10&deg; |
+| `angle` | A002 | 20&deg; |
+| `angle` | A003 | 30&deg; |
+| `angle` | A004 | 40&deg; |
+
+Based on the details above, the following example file name: **_ExampleData_B01_E02_A003.csv_** would contain aerodynamic data from a test using the tall building 1 model (**_B01_**), using a suburban wind profile (**_E02_**) for a wind direction 30&deg; (**_A003_**).
+
+The following table provides a description of the parameter found in the naming_config section:
+
+| Parameter name | Data type | Description |
+| -------- | ------- | ------- |
+| delimiter | str | The symbol used to separate the parameters found in the aerodynamic file name. If this is left blank, a position-based approach to separating the parameters will be taken. |
+| naming_order | List\[str\] | The order in which parameters will be found in the file name. |
+| naming_type | List\[str\] | The python function name used to transform the parameter. i.e. `int` for `angle` or `str` for `building_config`. |
+| sample_regex | str | An str while maps the location of the parameters within the file name. The __*__ symbol indicates the location of the substrings within the file name. The number of unique substrings within the file name should equal the number of parameter in the `naming_order` parameter. |
+| naming_dict | dict | A dictionary for each parameters (`building_config`, `exposure`, and `angle`) along with the values found in the raw data file name and the respective human-readable value. See the example below for the formatting.|
+
 ***
 
 ## Example Configuration File
