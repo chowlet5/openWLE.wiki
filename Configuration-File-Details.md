@@ -1,9 +1,29 @@
 # YAML Configuration File
 The openWLE workflow uses a YAML configuration file to store the settings to be used during the analysis. The key-value nature of the YAML file helps organize all the necessary information and is easier to review and edit compared to other options.
 
-The following section presents an example configuration file to explain the different sections/parameters.
 
 
+The following sections provide descriptions for each section within the configuration followed by an example file to illustrate the expected formatting.
+
+## General Details
+
+The general details section contains information regarding the source of the aerodynamic data. This mostly includes metadata regarding the testing facility along with the type of test. 
+
+| Parameter name | Data type | Description |
+| -------- | ------- | ------- |
+| facility_name | str (metadata) | The name of the facility or computing resource which can help identify the source of the data. |
+| facility_location | str (metadata) | The location of the facility or computing resource to help identify the facility used to conduct the tests. |
+| test_date | str (metadata) | The date of the test to help with identification of the aerodynamic data. |
+| author | str (metadata) | Name of the person that conducted or led the testing. |
+| author_email | str (metadata) | The email address of the person that conducted or led the testing. |
+| test_description| str (metadata) | A general description of the test to help inform others of the details of the test. |
+| test_wind_angle | str (metadata) | The wind angles that were considered during the tests |
+| test_geometric_scale | str (metadata) | The geometric scale of the test models used during the test. |
+| test_time_scale | str (metadata) | The time scale of the test. |
+| raw_data_directory| str | The file path to the directory where the aerodynamic data is stored. |
+| raw_data_extension| str | The file extension for the files which contain the aerodynamic data. For openFOAM data, enter "''". |
+| test_type | str | The test type to be used for the aerodynamic analysis. Currently, only pressureStudy has been fully implemented. |
+| test_type | str (metadata) | Any notes that should be presented along with the test data to inform the subsequent users. |
 ***
 
 ## Example Configuration File
@@ -348,3 +368,4 @@ The following section presents an example configuration file to explain the diff
              alphabetical_x_axis: True
 
 ```
+
